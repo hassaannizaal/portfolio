@@ -61,32 +61,25 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
             aria-label="Close"
             className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-ink"
           >
-            Close [ESC]
+            Close
           </button>
         </div>
 
         <div className="flex-1 overflow-y-auto px-6 py-7 pb-[max(1.75rem,env(safe-area-inset-bottom))] sm:px-8">
-          <h2 className="font-display text-[36px] font-normal leading-none text-ink">
-            Get in <span className="italic">Touch</span>
-          </h2>
-          <p className="mt-2 font-sans text-[14px] font-light text-ink-muted">
-            Direct ways to reach {portfolio.name}.
-          </p>
-
-          <div className="mt-6 flex items-center justify-between gap-3 border-y border-hairline py-3.5">
-            <span className="truncate font-mono text-[12px] text-ink">
-              {portfolio.email}
-            </span>
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="font-display text-[34px] font-normal leading-none text-ink">
+              Get in <span className="italic">touch.</span>
+            </h2>
             <button
               type="button"
               onClick={copyEmail}
               className="shrink-0 font-mono text-[10px] uppercase tracking-[0.16em] text-accent transition-opacity hover:opacity-75"
             >
-              {copied ? "Copied ✓" : "Copy"}
+              {copied ? "Copied ✓" : "Copy Email"}
             </button>
           </div>
 
-          <ul className="mt-2 divide-y divide-hairline">
+          <ul className="mt-6 divide-y divide-hairline border-y border-hairline">
             {contactLinks.map((link) => {
               const external = link.href.startsWith("http");
               return (

@@ -77,7 +77,6 @@ html[data-theme="dark"] {
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-  --font-script: "Caveat", cursive;
 }
 
 * {

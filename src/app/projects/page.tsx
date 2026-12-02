@@ -8,8 +8,7 @@ import { projects } from "@/data/projects";
 
 export const metadata = {
   title: "Projects · Hassaan Nizaal",
-  description:
-    "Selected engineering work and architecture case studies by Hassaan Nizaal.",
+  description: "Software engineering projects by Hassaan Nizaal.",
 };
 
 export default function ProjectsPage() {
@@ -19,29 +18,20 @@ export default function ProjectsPage() {
       <SiteHeader />
       <main className="px-5 pb-24 pt-12 sm:px-8 sm:pt-16 lg:px-12">
         <div className="mx-auto max-w-6xl">
-          <div className="mb-10 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+          <div className="mb-8 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
             <Link
               href="/"
               className="text-ink-secondary transition-colors hover:text-accent"
             >
-              ← Back to Home
+              ← Home
             </Link>
-            <span>{projects.length} PROJECT</span>
           </div>
 
-          <SectionTitle
-            index="ARCHIVE"
-            label="Selected Work"
-            subtitle="Detailed case studies, system diagrams, and architectural decisions."
-          />
+          <SectionTitle label="Projects" />
 
           <div className="divide-y divide-hairline border-y border-hairline">
-            {projects.map((project, idx) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                index={String(idx + 1).padStart(2, "0")}
-              />
+            {projects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
         </div>

@@ -21,11 +21,14 @@ function SubHeading({
   id: string;
 }) {
   return (
-    <div id={id} className="scroll-mt-24 border-b border-hairline pb-3">
-      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
+    <div
+      id={id}
+      className="flex scroll-mt-24 items-baseline gap-3.5 border-b border-hairline pb-3"
+    >
+      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
         {index}
-      </p>
-      <h2 className="mt-1 font-display text-[32px] font-normal leading-tight text-ink sm:text-[38px]">
+      </span>
+      <h2 className="font-display text-[32px] font-normal leading-tight text-ink sm:text-[36px]">
         {title}
       </h2>
     </div>
@@ -37,12 +40,12 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
 
   const navItems: NavItem[] = detail
     ? [
-        { id: "overview", index: "01", label: "Overview & Problem" },
-        { id: "decisions", index: "02", label: "Key Decisions" },
-        { id: "diagrams", index: "03", label: "Architecture Diagrams" },
-        { id: "stack", index: "04", label: "Tech Stack & Layers" },
-        { id: "features", index: "05", label: "System Breakdown" },
-        { id: "outcome", index: "06", label: "Outcomes & Next" },
+        { id: "overview", index: "01", label: "Overview" },
+        { id: "decisions", index: "02", label: "Decisions" },
+        { id: "diagrams", index: "03", label: "Architecture" },
+        { id: "stack", index: "04", label: "Stack" },
+        { id: "features", index: "05", label: "Breakdown" },
+        { id: "outcome", index: "06", label: "Outcomes" },
       ]
     : [{ id: "overview", index: "01", label: "Overview" }];
 
@@ -50,33 +53,28 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
     <div className="px-5 pb-24 pt-10 sm:px-8 sm:pt-14 lg:px-12">
       <div className="mx-auto max-w-6xl">
         {/* Breadcrumb */}
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/#proj"
-              className="text-ink-secondary transition-colors hover:text-accent"
-            >
-              ← Portfolio
-            </Link>
-            <span>/</span>
-            <Link
-              href="/projects"
-              className="text-ink-secondary transition-colors hover:text-accent"
-            >
-              Projects
-            </Link>
-          </div>
-          <span>
-            {project.tag} · {project.period}
-          </span>
+        <div className="mb-10 flex items-center gap-3 border-b border-hairline pb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+          <Link
+            href="/#proj"
+            className="text-ink-secondary transition-colors hover:text-accent"
+          >
+            ← Home
+          </Link>
+          <span>/</span>
+          <Link
+            href="/projects"
+            className="text-ink-secondary transition-colors hover:text-accent"
+          >
+            Projects
+          </Link>
         </div>
 
-        {/* Editorial Title Header with Bespoke Mechanical Sketch */}
+        {/* Header */}
         <header className="mb-16 border-b border-hairline pb-12">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-accent">
-                Case Study · {project.year}
+                {project.tag} · {project.period}
               </p>
               <h1 className="mt-3 font-display text-[56px] font-light leading-[0.94] tracking-[-0.025em] text-ink sm:text-[74px]">
                 {project.title}
@@ -85,23 +83,16 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
                 {project.summary}
               </p>
 
-              <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3 font-mono text-[10.5px] uppercase tracking-[0.14em]">
-                <div>
-                  <dt className="text-ink-muted">Role</dt>
-                  <dd className="mt-0.5 text-ink">{project.role}</dd>
-                </div>
-                <div>
-                  <dt className="text-ink-muted">Timeline</dt>
-                  <dd className="mt-0.5 text-ink">{project.period}</dd>
-                </div>
-              </dl>
+              <p className="mt-7 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-muted">
+                {project.role}
+              </p>
             </div>
 
             <div className="lg:col-span-5">
               <div className="relative mx-auto aspect-square w-full max-w-[340px] select-none">
                 <Image
                   src="/imgs/odin-sketch-light.png"
-                  alt={`${project.title} mechanical architecture etching`}
+                  alt={`${project.title} mechanical architecture sketch`}
                   fill
                   priority
                   unoptimized
@@ -110,7 +101,7 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
                 />
                 <Image
                   src="/imgs/odin-sketch-dark.png"
-                  alt={`${project.title} dark-mode mechanical architecture etching`}
+                  alt={`${project.title} mechanical architecture engraving`}
                   fill
                   priority
                   unoptimized
@@ -122,7 +113,7 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
           </div>
         </header>
 
-        {/* Two-Column Body */}
+        {/* Body */}
         <div className="grid items-start gap-12 lg:grid-cols-12">
           <aside className="hidden lg:sticky lg:top-24 lg:col-span-3 lg:block">
             <ProjectNav items={navItems} />
@@ -131,18 +122,13 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
           <div className="space-y-16 lg:col-span-9">
             {detail ? (
               <>
-                {/* 01. Overview & Problem */}
                 <section className="space-y-8">
-                  <SubHeading
-                    id="overview"
-                    index="01 / OVERVIEW"
-                    title="Overview & Problem"
-                  />
+                  <SubHeading id="overview" index="01" title="Overview" />
 
                   <div className="grid gap-8 md:grid-cols-2">
                     <div>
                       <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
-                        What It Is
+                        Summary
                       </p>
                       <p className="font-sans text-[14.5px] font-light leading-[1.78] text-ink-secondary">
                         {detail.overview}
@@ -150,7 +136,7 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
                     </div>
                     <div>
                       <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
-                        The Problem
+                        Problem
                       </p>
                       <p className="font-sans text-[14.5px] font-light leading-[1.78] text-ink-secondary">
                         {detail.problem}
@@ -161,17 +147,18 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
                   <div className="grid gap-8 border-y border-hairline py-6 sm:grid-cols-2">
                     <div>
                       <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-ink">
-                        Directly Owned
+                        Owned
                       </p>
                       <ul className="space-y-2">
-                        {detail.owned.map((item, i) => (
+                        {detail.owned.map((item) => (
                           <li
                             key={item}
-                            className="flex items-baseline gap-3 font-sans text-[14px] font-light text-ink-secondary"
+                            className="flex items-baseline gap-2.5 font-sans text-[14px] font-light text-ink-secondary"
                           >
-                            <span className="font-mono text-[10px] text-accent">
-                              0{i + 1}
-                            </span>
+                            <span
+                              aria-hidden="true"
+                              className="size-1 shrink-0 rounded-full bg-accent/70"
+                            />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -179,17 +166,18 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
                     </div>
                     <div className="border-t border-hairline pt-6 sm:border-l sm:border-t-0 sm:pl-8 sm:pt-0">
                       <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
-                        Shared With Team
+                        Shared
                       </p>
                       <ul className="space-y-2">
-                        {detail.shared.map((item, i) => (
+                        {detail.shared.map((item) => (
                           <li
                             key={item}
-                            className="flex items-baseline gap-3 font-sans text-[14px] font-light text-ink-secondary"
+                            className="flex items-baseline gap-2.5 font-sans text-[14px] font-light text-ink-secondary"
                           >
-                            <span className="font-mono text-[10px] text-ink-muted">
-                              0{i + 1}
-                            </span>
+                            <span
+                              aria-hidden="true"
+                              className="size-1 shrink-0 rounded-full bg-ink-muted/60"
+                            />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -198,24 +186,16 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
                   </div>
                 </section>
 
-                {/* 02. Key Decisions */}
                 <section className="space-y-8">
-                  <SubHeading
-                    id="decisions"
-                    index="02 / DECISIONS"
-                    title="Engineering Decisions"
-                  />
+                  <SubHeading id="decisions" index="02" title="Decisions" />
 
                   <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-                    {detail.decisions.map((decision, idx) => (
+                    {detail.decisions.map((decision) => (
                       <div
                         key={decision.title}
                         className="border-t border-hairline pt-4"
                       >
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-                          0{idx + 1}
-                        </p>
-                        <h3 className="mt-1.5 font-display text-[24px] font-normal leading-snug text-ink">
+                        <h3 className="font-display text-[24px] font-normal leading-snug text-ink">
                           {decision.title}
                         </h3>
                         <p className="mt-2 font-sans text-[14px] font-light leading-[1.72] text-ink-secondary">
@@ -226,43 +206,26 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
                   </div>
                 </section>
 
-                {/* 03. Architecture Diagrams */}
                 <section className="space-y-8">
-                  <SubHeading
-                    id="diagrams"
-                    index="03 / DIAGRAMS"
-                    title="Architecture Diagrams"
-                  />
+                  <SubHeading id="diagrams" index="03" title="Architecture" />
 
                   <div className="space-y-10">
-                    {detail.diagrams.map((spec, idx) => (
-                      <ArchDiagram
-                        key={spec.id}
-                        spec={spec}
-                        figureLabel={`FIG. 0${idx + 1}`}
-                      />
+                    {detail.diagrams.map((spec) => (
+                      <ArchDiagram key={spec.id} spec={spec} />
                     ))}
                   </div>
                 </section>
 
-                {/* 04. Tech Stack & Layers */}
                 <section className="space-y-8">
-                  <SubHeading
-                    id="stack"
-                    index="04 / STACK"
-                    title="Tech Stack & Layers"
-                  />
+                  <SubHeading id="stack" index="04" title="Stack" />
 
                   <div className="grid gap-8 sm:grid-cols-3">
-                    {detail.layers.map((layer, idx) => (
+                    {detail.layers.map((layer) => (
                       <div
                         key={layer.title}
                         className="border-t border-hairline pt-4"
                       >
-                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-                          Layer 0{idx + 1}
-                        </p>
-                        <h3 className="mt-1.5 font-display text-[24px] font-normal text-ink">
+                        <h3 className="font-display text-[24px] font-normal text-ink">
                           {layer.title}
                         </h3>
                         <p className="mt-2 font-sans text-[13.5px] font-light leading-[1.7] text-ink-secondary">
@@ -295,22 +258,14 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
                   </dl>
                 </section>
 
-                {/* 05. System Breakdown */}
                 <section className="space-y-8">
-                  <SubHeading
-                    id="features"
-                    index="05 / MODULES"
-                    title="System Breakdown"
-                  />
+                  <SubHeading id="features" index="05" title="Breakdown" />
 
                   <div className="divide-y divide-hairline border-b border-hairline">
-                    {detail.featureGroups.map((group, idx) => (
+                    {detail.featureGroups.map((group) => (
                       <div key={group.id} className="py-8 first:pt-2">
                         <div className="mb-5">
-                          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-                            Module 0{idx + 1}
-                          </p>
-                          <h3 className="mt-1 font-display text-[28px] font-normal text-ink">
+                          <h3 className="font-display text-[28px] font-normal text-ink">
                             {group.title}
                           </h3>
                           <p className="mt-1 font-sans text-[13.5px] font-light text-ink-muted">
@@ -339,14 +294,15 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
                       Also Shipped
                     </p>
                     <ul className="grid gap-y-2 sm:grid-cols-2 sm:gap-x-8">
-                      {detail.alsoShipped.map((item, idx) => (
+                      {detail.alsoShipped.map((item) => (
                         <li
                           key={item}
-                          className="flex items-baseline gap-3 font-sans text-[14px] font-light text-ink-secondary"
+                          className="flex items-baseline gap-2.5 font-sans text-[14px] font-light text-ink-secondary"
                         >
-                          <span className="font-mono text-[10px] text-accent">
-                            0{idx + 1}
-                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="size-1 shrink-0 rounded-full bg-accent/70"
+                          />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -354,28 +310,24 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
                   </div>
                 </section>
 
-                {/* 06. Outcomes & Next */}
                 <section className="space-y-8">
-                  <SubHeading
-                    id="outcome"
-                    index="06 / OUTCOMES"
-                    title="Outcomes & What’s Next"
-                  />
+                  <SubHeading id="outcome" index="06" title="Outcomes" />
 
                   <div className="grid gap-8 sm:grid-cols-2">
                     <div>
                       <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-accent-slate">
-                        Production Outcomes
+                        Shipped
                       </p>
                       <ul className="space-y-2.5">
-                        {detail.outcome.map((item, i) => (
+                        {detail.outcome.map((item) => (
                           <li
                             key={item}
-                            className="flex items-baseline gap-3 font-sans text-[14px] font-light leading-relaxed text-ink-secondary"
+                            className="flex items-baseline gap-2.5 font-sans text-[14px] font-light leading-relaxed text-ink-secondary"
                           >
-                            <span className="font-mono text-[10px] text-accent-slate">
-                              0{i + 1}
-                            </span>
+                            <span
+                              aria-hidden="true"
+                              className="size-1 shrink-0 rounded-full bg-accent-slate/80"
+                            />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -384,17 +336,18 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
 
                     <div>
                       <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-                        Planned Improvements
+                        Next
                       </p>
                       <ul className="space-y-2.5">
-                        {detail.next.map((item, i) => (
+                        {detail.next.map((item) => (
                           <li
                             key={item}
-                            className="flex items-baseline gap-3 font-sans text-[14px] font-light leading-relaxed text-ink-secondary"
+                            className="flex items-baseline gap-2.5 font-sans text-[14px] font-light leading-relaxed text-ink-secondary"
                           >
-                            <span className="font-mono text-[10px] text-accent">
-                              0{i + 1}
-                            </span>
+                            <span
+                              aria-hidden="true"
+                              className="size-1 shrink-0 rounded-full bg-accent/70"
+                            />
                             <span>{item}</span>
                           </li>
                         ))}
@@ -404,7 +357,7 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
 
                   <div className="border-y border-hairline py-6">
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
-                      Demo &amp; Walkthrough
+                      Walkthrough
                     </p>
                     <p className="mt-2 max-w-2xl font-sans text-[14.5px] font-light leading-relaxed text-ink-secondary">
                       {detail.demo}
@@ -413,7 +366,7 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
                       href={`mailto:${portfolio.email}?subject=ODIN%20Walkthrough`}
                       className="editorial-link mt-4 font-mono text-[11px] uppercase tracking-[0.16em] text-ink hover:text-accent"
                     >
-                      Request a Walkthrough →
+                      Request walkthrough →
                     </a>
                   </div>
                 </section>
@@ -432,12 +385,8 @@ export function ProjectDetail({ project, others }: ProjectDetailProps) {
                   More Projects
                 </h2>
                 <div className="divide-y divide-hairline border-y border-hairline">
-                  {others.map((other, idx) => (
-                    <ProjectCard
-                      key={other.slug}
-                      project={other}
-                      index={String(idx + 2).padStart(2, "0")}
-                    />
+                  {others.map((other) => (
+                    <ProjectCard key={other.slug} project={other} />
                   ))}
                 </div>
               </section>

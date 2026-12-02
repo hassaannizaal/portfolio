@@ -6,10 +6,10 @@ import { portfolio } from "@/data/portfolio";
 import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
-  { href: "/#proj", num: "01", label: "Projects" },
-  { href: "/#certs", num: "02", label: "Certifications" },
-  { href: "/#bg", num: "03", label: "Background" },
-  { href: "/#contact", num: "04", label: "Contact" },
+  { href: "/#proj", label: "Projects" },
+  { href: "/#certs", label: "Certifications" },
+  { href: "/#bg", label: "Background" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
@@ -47,14 +47,11 @@ export function SiteHeader() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8 lg:px-12">
           <Link
             href="/#top"
-            className="group flex items-baseline gap-2.5 focus:outline-none"
+            className="group flex items-baseline focus:outline-none"
             aria-label={`${portfolio.name} — Home`}
           >
             <span className="font-display text-[23px] font-medium tracking-[-0.015em] text-ink transition-colors group-hover:text-accent">
               {portfolio.name}
-            </span>
-            <span className="hidden font-mono text-[9.5px] uppercase tracking-[0.16em] text-ink-muted sm:inline">
-              · {portfolio.title}
             </span>
           </Link>
 
@@ -70,8 +67,7 @@ export function SiteHeader() {
                   href={item.href}
                   className="editorial-link font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-secondary transition-colors hover:text-ink"
                 >
-                  <span className="text-[9px] text-accent/80">{item.num}</span>
-                  <span>{item.label}</span>
+                  {item.label}
                 </a>
               ))}
             </nav>
@@ -114,11 +110,8 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="flex items-baseline gap-4 py-5 text-ink transition-colors hover:text-accent"
+                className="flex items-baseline py-5 text-ink transition-colors hover:text-accent"
               >
-                <span className="font-mono text-[11px] text-accent">
-                  {item.num}
-                </span>
                 <span className="font-display text-[36px] font-light leading-none">
                   {item.label}
                 </span>

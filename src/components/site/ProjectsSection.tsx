@@ -11,21 +11,13 @@ export function ProjectsSection() {
     >
       <div className="mx-auto max-w-6xl">
         <ScrollReveal>
-          <SectionTitle
-            index="01 / PROJECTS"
-            label="Selected"
-            italicWord="Work"
-            subtitle="Production systems documented with bespoke schematics and engineering trade-offs."
-          />
+          <SectionTitle index="01" label="Projects" />
         </ScrollReveal>
 
         <div className="divide-y divide-hairline border-y border-hairline">
-          {projects.map((project, idx) => (
+          {projects.map((project) => (
             <ScrollReveal key={project.slug} delayMs={80}>
-              <ProjectCard
-                project={project}
-                index={String(idx + 1).padStart(2, "0")}
-              />
+              <ProjectCard project={project} />
             </ScrollReveal>
           ))}
         </div>

@@ -13,16 +13,9 @@ interface NodePos {
   y: number;
   w: number;
   h: number;
-  index: number;
 }
 
-export function ArchDiagram({
-  spec,
-  figureLabel = "FIG.",
-}: {
-  spec: ArchDiagramSpec;
-  figureLabel?: string;
-}) {
+export function ArchDiagram({ spec }: { spec: ArchDiagramSpec }) {
   const [hovered, setHovered] = useState<string | null>(null);
 
   const layout = useMemo(() => {
@@ -43,7 +36,6 @@ export function ArchDiagram({
       const nodeH = 42;
       const positions = new Map<string, NodePos>();
 
-      let counter = 1;
       chunked.forEach((row, rIdx) => {
         const totalRowW = row.length * nodeW + (row.length - 1) * 40;
         const startX = (width - totalRowW) / 2;
@@ -55,7 +47,6 @@ export function ArchDiagram({
             y,
             w: nodeW,
             h: nodeH,
-            index: counter++,
           });
         });
       });
@@ -69,7 +60,6 @@ export function ArchDiagram({
     const nodeH = 42;
     const positions = new Map<string, NodePos>();
 
-    let counter = 1;
     rows.forEach((row, rIdx) => {
       const nodeW = row.length >= 5 ? 124 : 140;
       const gap = row.length >= 5 ? 18 : 28;
@@ -83,7 +73,6 @@ export function ArchDiagram({
           y,
           w: nodeW,
           h: nodeH,
-          index: counter++,
         });
       });
     });
@@ -112,18 +101,13 @@ export function ArchDiagram({
 
   return (
     <figure className="drafting-grid border-y border-hairline py-6">
-      <figcaption className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-            [{figureLabel}] · {spec.title}
-          </p>
-          <p className="mt-1.5 font-sans text-[13.5px] font-light leading-relaxed text-ink-secondary">
-            {spec.caption}
-          </p>
-        </div>
-        <span className="shrink-0 font-mono text-[9.5px] uppercase tracking-[0.14em] text-ink-muted">
-          Hover node to trace
-        </span>
+      <figcaption className="mb-5">
+        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
+          {spec.title}
+        </p>
+        <p className="mt-1.5 font-sans text-[13.5px] font-light leading-relaxed text-ink-secondary">
+          {spec.caption}
+        </p>
       </figcaption>
 
       <div className="overflow-x-auto">
@@ -143,7 +127,10 @@ export function ArchDiagram({
               markerHeight="5.5"
               orient="auto-start-reverse"
             >
-              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ink-secondary)" />
+              <path
+                d="M 1 1.5 L 8.5 5 L 1 8.5 z"
+                fill="var(--ink-secondary)"
+              />
             </marker>
             <marker
               id={`arrow-accent-${spec.id}`}
@@ -232,15 +219,8 @@ export function ArchDiagram({
                   strokeWidth={isActive ? 1.2 : 0.9}
                 />
                 <text
-                  x={node.x + 7}
-                  y={node.y + 12}
-                  className="fill-accent font-mono text-[7px] tracking-[0.12em]"
-                >
-                  {String(node.index).padStart(2, "0")}
-                </text>
-                <text
                   x={node.x + node.w / 2}
-                  y={node.y + 27}
+                  y={node.y + 25}
                   textAnchor="middle"
                   className="fill-ink font-display text-[14px] font-medium"
                 >
@@ -251,23 +231,6 @@ export function ArchDiagram({
           })}
         </svg>
       </div>
-
-      {spec.edges.length > 0 && (
-        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-hairline pt-3 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-muted">
-          {spec.edges.map((e) => {
-            const key = `${e.from}->${e.to}`;
-            const highlight = connectedEdges?.has(key);
-            return (
-              <li
-                key={key}
-                className={highlight ? "text-accent" : undefined}
-              >
-                {formatLabel(e.from)} → {formatLabel(e.to)}
-              </li>
-            );
-          })}
-        </ul>
-      )}
     </figure>
   );
 }

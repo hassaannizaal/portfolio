@@ -50,7 +50,7 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
         className="absolute inset-0 cursor-default bg-ink/45 backdrop-blur-xs"
       />
 
-      <div className="archival-paper fade-up relative z-10 flex h-[90dvh] w-full max-w-[600px] flex-col overflow-hidden border border-hairline-strong bg-paper text-ink sm:h-auto sm:max-h-[88vh]">
+      <div className="archival-paper fade-up relative z-10 flex h-[90dvh] w-full max-w-[560px] flex-col overflow-hidden border border-hairline-strong bg-paper text-ink sm:h-auto sm:max-h-[88vh]">
         <div className="flex shrink-0 items-center justify-between border-b border-hairline px-6 py-4">
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
             About
@@ -61,12 +61,12 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
             aria-label="Close"
             className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted transition-colors hover:text-ink"
           >
-            Close [ESC]
+            Close
           </button>
         </div>
 
         <div className="flex-1 overflow-y-auto px-6 py-7 pb-[max(1.75rem,env(safe-area-inset-bottom))] sm:px-8">
-          <div className="mb-7 flex items-center gap-5 border-b border-hairline pb-6">
+          <div className="mb-6 flex items-center gap-5 border-b border-hairline pb-6">
             <div className="portrait-frame relative size-22 shrink-0 overflow-hidden border border-hairline">
               <Image
                 src={PORTRAIT_SRC}
@@ -88,26 +88,19 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
             </div>
           </div>
 
-          <div className="mb-8 space-y-4 font-sans text-[14.5px] font-light leading-[1.78] text-ink-secondary">
+          <div className="mb-7 space-y-3.5 font-sans text-[14.5px] font-light leading-[1.78] text-ink-secondary">
+            <p>{portfolio.bio}.</p>
             <p>
-              I&rsquo;m a software developer, enthusiastic about leveraging
-              technology to provide digital solutions for the greater good of
-              humanity. I am passionate about cloud technologies.
-            </p>
-            <p>
-              I have focused expertise in full-stack development and building
-              scalable applications with efficient backend systems and intuitive
-              user interfaces. My interests lie in creating reliable
-              infrastructure, automating deployments, and delivering clean,
-              production-ready code that serves real-world needs.
+              I build full-stack web and mobile apps, realtime Node.js backends,
+              and automated cloud deployments.
             </p>
           </div>
 
           <div className="border-t border-hairline pt-5">
-            <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
+            <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">
               Interests
             </p>
-            <p className="font-mono text-[11.5px] uppercase tracking-[0.14em] leading-loose text-ink-secondary">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] leading-loose text-ink-secondary">
               {INTERESTS.join(" · ")}
             </p>
           </div>
